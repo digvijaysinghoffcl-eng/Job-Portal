@@ -39,6 +39,7 @@ SECRET_KEY = 'django-insecure-@rh4$0ny%l(zq8oawn4))7#3(!eepv$x^kv^+2-ba)ek&vmx&0
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+DEBUG = os.environ.get("DEBUG", "False") == "True"
 
 ALLOWED_HOSTS = []
 
@@ -156,3 +157,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+ALLOWED_HOSTS = ["job-portal-1-5gvh.onrender.com", "localhost", "127.0.0.1"]
