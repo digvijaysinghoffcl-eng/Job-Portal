@@ -15,6 +15,9 @@ from pathlib import Path
 import os
 import dj_database_url  # pyright: ignore[reportMissingImports]
 
+# Build paths inside the project like this: BASE_DIR / 'subdir'.
+BASE_DIR = Path(__file__).resolve().parent.parent
+
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-key")
 DEBUG = "RENDER" not in os.environ
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
@@ -26,9 +29,6 @@ if os.environ.get("RENDER_EXTERNAL_HOSTNAME"):
 
 DATABASES = {"default": dj_database_url.config(default="sqlite:///db.sqlite3")}
 STATIC_ROOT = BASE_DIR / "staticfiles"
-
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
@@ -132,6 +132,9 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/howto/static-files/
 
 STATIC_URL = 'static/'
+# ... SECRET_KEY, DEBUG, INSTALLED_APPS, etc.
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 #added manually
 
