@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+{% block title %}JobPortal | Create Account{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+
+    <div class="auth-copy">
+        <span class="eyebrow">START YOUR JOURNEY</span>
+
+        <h1>
+            Your next opportunity
+            <br>
+            <span>starts here.</span>
+        </h1>
+
+        <p>
+            Join our growing community and take the first
+            step towards a career you love.
+        </p>
+
+        <ul class="check-list">
+            <li>Create your professional profile</li>
+            <li>Discover fresher-friendly jobs</li>
+            <li>Connect with top recruiters</li>
+        </ul>
+    </div>
+
+    <div class="glass-card auth-card">
+
+        <span class="eyebrow">JOIN JOBPORTAL</span>
+
+        <h2>Create your account</h2>
+        <p class="muted">Fill in your details to get started.</p>
+
+        <form method="POST"
+              action="{% url 'create' %}"
+              class="form-stack">
+
+            {% csrf_token %}
+
+            {% if res %}
+            <p>{{ res }}</p>
+            {% endif %}
+
+            <label>Full Name
+                <input type="text"
+                       name="name"
+                       placeholder="Enter your full name"
+                       required>
+            </label>
+
+            <label>Phone Number
+                <input type="tel"
+                       name="phone"
+                       placeholder="10-digit mobile number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </label>
+
+            <label>Email Address
+                <input type="email"
+                       name="email"
+                       placeholder="you@example.com"
+                       required>
+            </label>
+
+            <label>Password
+                <input type="password"
+                       name="password"
+                       placeholder="Create a password"
+                       minlength="8"
+                       required>
+            </label>
+
+            <button type="submit"  class="btn btn-block">
+                Create Account →
+            </button>
+
+        </form>
+
+
+
+        <p class="form-foot">
+            Already have an account?
+            <a href="{% url "index" %}">Sign in</a>
+        </p>
+
+    </div>
+
+</section>
+{% endblock %}

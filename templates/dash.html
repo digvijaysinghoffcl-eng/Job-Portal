@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | JobPortal{% endblock %}
+{% block content %}
+<header class="topbar">
+    <a class="brand" href="{% url 'index' %}"><span class="brand-mark">✦</span> JOBPORTAL</a>
+     <nav class="nav-links">
+      <a href="{% url 'dash' %}">Dashboard</a>
+      <a href="{% url 'job' %}">Find jobs</a>
+      <a href="{% url 'post' %}">Post a job</a>
+      <a href="{% url 'user' %}">applicants</a>
+    </nav>
+    {% comment %} <div class="nav-actions">
+      <a class="nav-login" href="{% url 'sign' %}">Sign in</a>
+      <a class="btn btn-small" href="{% url 'create' %}">Create account <span>↗</span></a>
+    </div> {% endcomment %}
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+<section class="dashboard">
+  <div class="welcome-row">
+    <div><span class="eyebrow">YOUR CAREER, YOUR NEXT CHAPTER</span><h1>Welcome back{% if request.user.is_authenticated %}, {{ request.user.first_name|default:request.user.username }}{% endif %}.</h1><p class="muted">A great opportunity could be one click away. Let's find it.</p></div>
+    <a class="btn" href="{% url 'job' %}">Explore jobs <span>↗</span></a>
+  </div>
+  {% comment %} <form class="search-panel" method="GET" action="{% url 'job' %}">
+    <div class="search-field"><span>⌕</span><input name="q" type="search" placeholder="Job title, skill or keyword"></div>
+    <div class="search-field"><span>⌖</span><input name="location" type="text" placeholder="City or remote"></div>
+    <button class="btn" type="submit">Search jobs</button>
+  </form> {% endcomment %}
+  <div class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">✦</span><p>Fresher-friendly jobs</p><strong>{{ total_jobs|default:"120" }}<small>+</small></strong><span class="stat-note">Opportunities to explore</span></article>
+    <article class="stat-card"><span class="stat-icon">◎</span><p>Applications sent</p><strong>{{ applications_count|default:"0" }}</strong><span class="stat-note">Keep your momentum going</span></article>
+    <article class="stat-card"><span class="stat-icon">↗</span><p>Profile strength</p><strong>{{ profile_strength|default:"80" }}<small>%</small></strong><span class="stat-note">Complete your profile</span></article>
+  </div>
+  <div class="section-heading"><div><span class="eyebrow">HANDPICKED FOR YOU</span><h2>Explore opportunities</h2></div><a class="text-link" href="{% url 'job' %}">View all jobs →</a></div>
+  <div class="job-grid">
+    {% for item in featured_jobs %}
+    <article class="job-card">
+      <div class="job-card-top"><span class="company-avatar">{{ item.company|default:"C"|slice:":1"|upper }}</span><span class="tag">{{ item.job_type|default:"Full-time" }}</span></div>
+      <h3>{{ item.title }}</h3><p class="company-name">{{ item.company }}</p>
+      <div class="job-meta"><span>⌖ {{ item.location }}</span><span>◷ {{ item.salary|default:"Salary discussed" }}</span></div>
+      <a class="text-link" href="{% url 'job' %}">View opportunity →</a>
+    </article>
+    {% empty %}
+    <article class="job-card"><span class="tag">FRESHER</span><h3>Python Developer Intern</h3><p class="company-name">Example Technologies</p><div class="job-meta"><span>⌖ Remote</span><span>◷ Internship</span></div><a class="text-link" href="{% url 'job' %}">Explore jobs →</a></article>
+    <article class="job-card"><span class="tag">ENTRY LEVEL</span><h3>Junior Web Developer</h3><p class="company-name">Bright Solutions</p><div class="job-meta"><span>⌖ Indore</span><span>◷ Full-time</span></div><a class="text-link" href="{% url 'job' %}">Explore jobs →</a></article>
+    <article class="job-card"><span class="tag">INTERNSHIP</span><h3>Frontend Developer</h3><p class="company-name">PixelWorks</p><div class="job-meta"><span>⌖ Hybrid</span><span>◷ Internship</span></div><a class="text-link" href="{% url 'job' %}">Explore jobs →</a></article>
+    {% endfor %}
+  </div>
+  <section class="cta-strip"><div><span class="eyebrow">HIRING TALENT?</span><h2>Find the right person for your team.</h2><p>Share an opening and connect with motivated freshers.</p></div><a class="btn btn-light" href="{% url 'post' %}">Post a job <span>↗</span></a></section>
+</section>
+{% endblock %}

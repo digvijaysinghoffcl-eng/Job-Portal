@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Find Jobs | JobPortal{% endblock %}
+{% block content %}
+<header class="topbar">
+    <a class="brand" href="{% url 'index' %}"><span class="brand-mark">✦</span> JOBPORTAL</a>
+     <nav class="nav-links">
+      <a href="{% url 'dash' %}">Dashboard</a>
+      <a href="{% url 'job' %}">Find jobs</a>
+      <a href="{% url 'post' %}">Post a job</a>
+      <a href="{% url 'user' %}">applicants</a>
+    </nav>
+    {% comment %} <div class="nav-actions">
+      <a class="nav-login" href="{% url 'sign' %}">Sign in</a>
+      <a class="btn btn-small" href="{% url 'create' %}">Create account <span>↗</span></a>
+    </div> {% endcomment %}
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header>
+<section class="page-shell">
+  <div class="page-intro"><span class="eyebrow">TAKE THE FIRST STEP</span><h1>Find a job that fits<br><span>your ambition.</span></h1><p class="muted">Explore entry-level roles, internships and fresher-friendly openings.</p></div>
+  <form class="filter-bar" method="GET" action="{% url 'job' %}">
+    <input type="search" name="q" value="{{ request.GET.q }}" placeholder="Search job title or skill">
+    <select name="job_type"><option value="">All job types</option><option>Full-time</option><option>Internship</option><option>Part-time</option><option>Contract</option></select>
+    <input type="text" name="location" value="{{ request.GET.location }}" placeholder="Location">
+    <button class="btn" type="submit">Apply filters</button>
+  </form>
+  <div class="results-heading"><h2>Available opportunities</h2><span class="muted">{{ jobs|length }} jobs found</span></div>
+  <div class="job-list">
+     <h1>Available Jobs</h1>
+
+    {% for job in jobs %}
+
+        <div class="job-card">
+
+            <h2>{{ job.title }}</h2>
+
+            <p>Company: {{ job.company }}</p>
+            <p>Location: {{ job.location }}</p>
+            <p>Job Type: {{ job.job_type }}</p>
+            <p>Experience: {{ job.experience }}</p>
+            <p>Salary: {{ job.salary }}</p>
+            <p>Skills: {{ job.skills }}</p>
+            <p>Description: {{ job.description }}</p>
+            <p>Deadline: {{ job.deadline }}</p>
+
+            <button type="button" class="save-btn" >
+               <a href="{% url 'form' %}">Click Here For Job</a> 
+            </button>
+
+        </div>
+
+    {% empty %}
+
+        <h3>No jobs available!</h3>
+
+    {% endfor %}
+
+  </div>
+</section>
+{% endblock %}

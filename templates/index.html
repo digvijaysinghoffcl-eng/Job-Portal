@@ -1,0 +1,71 @@
+
+{% extends 'base.html' %}
+{% block title %}JobPortal | Login{% endblock %}
+
+{% block content %}
+<section class="auth-layout">
+
+    <div class="auth-copy">
+        <span class="eyebrow">YOUR CAREER STARTS HERE</span>
+
+        <h1>
+            Find your dream<br>
+            <span>job.</span><br>
+            Build your future.
+        </h1>
+
+        <p>
+            Discover thousands of opportunities, connect with
+            top companies and take the next step in your career.
+        </p>
+
+        <ul class="check-list">
+            <li>Explore exciting opportunities</li>
+            <li>Connect with leading companies</li>
+            <li>Build your professional future</li>
+        </ul>
+    </div>
+
+    <div class="glass-card auth-card">
+
+        <span class="eyebrow">WELCOME BACK</span>
+
+        <h2>Sign in to your account</h2>
+        <p class="muted">Enter your details to continue.</p>
+
+        <form method="POST" action="{% url 'index' %}"
+              class="form-stack">
+
+            {% csrf_token %}
+
+            <label> Email
+                <input type="email"
+                       name="email"
+                       placeholder="Enter your username or email"
+                       required>
+            </label>
+
+            <label>Password
+                <input type="password"
+                       name="password"
+                       placeholder="Enter your password"
+                       required>
+            </label>
+
+            <button type="submit" class="btn btn-block">
+                Sign In →
+            </button>
+
+        </form>
+
+        {% comment %} <div class="or-divider"><span>OR</span></div> {% endcomment %}
+
+        <p class="form-foot">
+            Don't have an account?
+            <a href="{% url 'create' %}">Create an account</a>
+        </p>
+
+    </div>
+
+</section>
+{% endblock %}

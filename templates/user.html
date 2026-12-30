@@ -1,0 +1,298 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobPortal | Applicants</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 30%, #075985 0%, transparent 35%),
+                radial-gradient(circle at 90% 80%, #581c87 0%, transparent 35%),
+                linear-gradient(120deg, #0b213d, #111d46);
+
+            color: #f1f5f9;
+            padding: 20px 5%;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #5ee7ff;
+            margin-right: 8px;
+        }
+
+        .navbar a {
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 13px;
+            margin-left: 22px;
+        }
+
+        .navbar a:hover {
+            color: #5ee7ff;
+        }
+
+        /* Main heading */
+
+        .heading {
+            max-width: 1100px;
+            margin: auto;
+            margin-bottom: 25px;
+        }
+
+        .tagline {
+            color: #5ee7ff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #a9bad2;
+            font-size: 13px;
+        }
+
+        /* Applicant cards */
+
+        .applicant-container {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .applicant-card {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 13px;
+            padding: 20px;
+
+            backdrop-filter: blur(12px);
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+
+            transition: 0.3s;
+        }
+
+        .applicant-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(94,231,255,0.5);
+        }
+
+        .applicant-icon {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(94,231,255,0.12);
+            color: #5ee7ff;
+            border-radius: 9px;
+
+            font-size: 18px;
+            margin-bottom: 14px;
+        }
+
+        .applicant-card h3 {
+            font-size: 17px;
+            margin-bottom: 17px;
+            color: #ffffff;
+        }
+
+        .detail {
+            margin-bottom: 13px;
+            font-size: 12px;
+            color: #a9bad2;
+            overflow-wrap: anywhere;
+        }
+
+        .detail strong {
+            display: block;
+            color: #dbeafe;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 6px 10px;
+            border-radius: 5px;
+
+            background: rgba(94,231,255,0.12);
+            color: #5ee7ff;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        /* Empty message */
+
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+
+            color: #a9bad2;
+        }
+
+        .empty h3 {
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        @media(max-width: 850px) {
+            .applicant-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 550px) {
+            .applicant-container {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .navbar a {
+                margin-left: 10px;
+                font-size: 11px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>✦</span> JOBPORTAL
+        </div>
+
+        <div>
+            <a href="{% url 'dash' %}">Dashboard</a>
+            <a href="{% url 'job' %}">Find Jobs</a>
+            <a href="{% url 'post' %}">Post a job</a>
+            <a href="{% url 'user' %}">applicants</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Heading -->
+
+    <div class="heading">
+
+        <p class="tagline">YOUR CAREER, YOUR NEXT CHAPTER</p>
+
+        <h1>Applicant Information</h1>
+
+        <p class="subtitle">
+            View submitted applicant details.
+        </p>
+
+    </div>
+
+
+    <!-- Applicant Database Records -->
+
+    <div class="applicant-container">
+
+        {% for applicant in applicants %}
+
+            <div class="applicant-card">
+
+                <div class="applicant-icon">
+                    ✦
+                </div>
+
+                <h3>{{ applicant.name }}</h3>
+
+                <div class="detail">
+                    <strong>PHONE NUMBER</strong>
+                    {{ applicant.phone }}
+                </div>
+
+                <div class="detail">
+                    <strong>EMAIL ADDRESS</strong>
+                    {{ applicant.email }}
+                </div>
+
+                 <div class="detail">
+                    <strong>APPLY FOR</strong>
+                    {{ applicant.role }}
+                </div>
+
+                <span class="status">
+                    APPLICATION RECEIVED
+                </span>
+
+            </div>
+
+        {% empty %}
+
+            <div class="empty">
+
+                <h3>No Applicants Found!</h3>
+
+                <p>
+                    Applicant information will appear here
+                    after someone submits the application form.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

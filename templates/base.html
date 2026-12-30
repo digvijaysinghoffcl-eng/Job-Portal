@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}JobPortal{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  {% comment %} <header class="topbar">
+    <a class="brand" href="{% url 'index' %}"><span class="brand-mark">✦</span> JOBPORTAL</a>
+    <nav class="nav-links">
+      <a href="{% url 'index' %}">Dashboard</a>
+      <a href="{% url 'job' %}">Find jobs</a>
+      <a href="{% url 'post' %}">Post a job</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="{% url 'index' %}">Sign in</a>
+      <a class="btn btn-small" href="{% url 'create' %}">Create account <span>↗</span></a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </header> {% endcomment %}
+
+  {% if messages %}
+    <div class="message-wrap">
+      {% for message in messages %}<div class="alert {{ message.tags }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer"><span>© 2026 JobPortal. All rights reserved.</span><span>Find your next opportunity.</span></footer>
+  <script src="{% static 'js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

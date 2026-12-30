@@ -1,0 +1,311 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JobPortal | Application Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 10% 30%, #075985 0%, transparent 35%),
+                radial-gradient(circle at 90% 80%, #581c87 0%, transparent 35%),
+                linear-gradient(120deg, #0b213d, #111d46);
+
+            color: #f1f5f9;
+            padding: 25px;
+        }
+
+        /* Navbar */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 5%;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 35px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #5ee7ff;
+            margin-right: 8px;
+        }
+
+        .navbar a {
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 14px;
+            margin-left: 25px;
+        }
+
+        .navbar a:hover {
+            color: #5ee7ff;
+        }
+
+        /* Form container */
+
+        .form-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 45px auto;
+            padding: 32px;
+
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 18px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .tagline {
+            color: #5ee7ff;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a9bad2;
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 28px;
+        }
+
+        /* Input fields */
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #dbeafe;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 14px;
+
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 8px;
+
+            color: white;
+            font-size: 13px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input::placeholder {
+            color: #9aabc5;
+        }
+
+        input:focus {
+            border-color: #5ee7ff;
+            box-shadow: 0 0 10px rgba(94,231,255,0.15);
+        }
+
+        /* Submit button */
+
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+
+            border: none;
+            border-radius: 9px;
+
+            background: linear-gradient(100deg, #52d9f5, #72a7ff);
+
+            color: #10213e;
+            font-size: 14px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(82,217,245,0.25);
+        }
+
+        .message {
+            text-align: center;
+            color: #5ee7ff;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #a9bad2;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #5ee7ff;
+        }
+
+        @media(max-width: 500px) {
+            .form-container {
+                padding: 23px;
+            }
+
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .navbar a {
+                margin-left: 10px;
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <span>✦</span> JOBPORTAL
+        </div>
+
+        <div>
+            <a href="{% url 'dash' %}">Dashboard</a>
+            <a href="{% url 'job' %}">Find Jobs</a>
+        </div>
+
+    </nav>
+
+
+    <!-- Application Form -->
+
+    <div class="form-container">
+
+        <p class="tagline">YOUR CAREER, YOUR NEXT CHAPTER</p>
+
+        <h2>Apply for a Job</h2>
+
+        <p class="subtitle">
+            Enter your details to submit your application.
+        </p>
+
+        {% if res %}
+            <p class="message">{{ res }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="input-group">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Phone Number</label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter 10 digit phone number"
+                    pattern="[0-9]{10}"
+                    maxlength="10"
+                    required
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    required
+                >
+
+            </div>
+
+            <div class="input-group">
+
+                <label>Applying For</label>
+
+                <input
+                    type="tel"
+                    name="role"
+                    placeholder="Write the role you are Applying for"
+                    required
+                >
+
+            </div>
+
+           
+            <button  type="submit" class="submit-btn">
+                Submit Application →
+            </button>
+
+        </form>
+
+        <a href="{% url 'job' %}" class="back-link">
+            ← Back to Available Jobs
+        </a>
+
+    </div>
+
+</body>
+</html>
